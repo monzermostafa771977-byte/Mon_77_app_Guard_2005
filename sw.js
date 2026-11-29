@@ -2,7 +2,7 @@
 'use strict';
 
 const CACHE_PREFIX = 'mon-77-guard-';
-const CACHE_NAME = `${CACHE_PREFIX}pwa-v2`;
+const CACHE_NAME = `${CACHE_PREFIX}pwa-v3`;
 const SHELL_FILES = [
   'index.html',
   'manifest.json',
