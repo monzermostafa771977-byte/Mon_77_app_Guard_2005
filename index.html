@@ -1,397 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Mon_77 app Guard - حارس الخصوصية والرفاهية الرقمية</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="manifest" href="./manifest.json">
-    <meta name="theme-color" content="#090d16">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <style>
-        html, body {
-            overscroll-behavior-y: none;
-            touch-action: pan-x pan-y;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        .modal { display: none; }
-        .modal.active { display: flex !important; }
-        .cyber-glass {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-        }
-        .shield-glow {
-            box-shadow: 0 0 25px rgba(16, 185, 129, 0.4);
-        }
-        button, a, select, input {
-            touch-action: manipulation;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-        }
-        #strictSafeModeScreen.active {
-            display: flex !important;
-            pointer-events: auto;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101719">
+<meta name="application-name" content="Mon_77 Guard">
+<meta name="apple-mobile-web-app-title" content="Mon_77 Guard">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="حارس: رفيق شخصي لتسجيل جلسات الهاتف واستخدامه بوعي.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>Mon_77 Guard — حارس، رفيق استخدام واعٍ للهاتف</title>
+<style>
+:root{color-scheme:dark;--bg:#101719;--panel:#182326;--panel2:#1e2c2f;--line:#304144;--text:#edf4ef;--muted:#a4b7b0;--green:#a6e3c1;--green2:#68c99b;--gold:#f1cc85;--red:#f09b91;--blue:#9bc9df;--radius:22px;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#214039 0,transparent 44%),var(--bg);color:var(--text);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.wrap{width:min(100% - 28px,720px);margin:auto;padding:20px 0 42px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 2px 20px}.brand{display:flex;align-items:center;gap:12px}.mark{width:44px;height:44px;border-radius:15px;background:#204238;border:1px solid #3c715b;color:var(--green);display:grid;place-items:center;font-size:21px}.brand h1{font-size:20px;margin:0 0 2px}.brand p{margin:0;font-size:12px;color:var(--muted)}.iconbtn,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:13px;padding:10px 13px;font-weight:700}.btn.primary{background:var(--green);color:#10241a;border-color:transparent}.btn.soft{background:transparent}.btn.danger{color:var(--red)}.btn.small{padding:8px 10px;font-size:12px}.stack{display:grid;gap:14px}.card{background:linear-gradient(145deg,rgba(30,44,47,.97),rgba(22,33,35,.97));border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:0 12px 32px #0002}.hero{padding:22px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#8de0b41a;left:-80px;top:-90px;pointer-events:none}.eyebrow{font-size:12px;color:var(--green);font-weight:800;letter-spacing:.02em}.hero h2{font-size:23px;line-height:1.5;margin:8px 0}.hero p,.muted{color:var(--muted);line-height:1.75;font-size:13px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.row.wrapline{flex-wrap:wrap}.metric{font-size:34px;font-weight:850;letter-spacing:-1px}.submetric{font-size:12px;color:var(--muted)}.progress{height:10px;border-radius:99px;background:#0e1719;overflow:hidden;margin:14px 0 8px}.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:inherit;transition:width .3s}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:13px;border-radius:16px;background:#111b1d;border:1px solid #29393b}.stat b{display:block;font-size:20px;margin-bottom:4px}.stat span{font-size:11px;color:var(--muted)}h3{font-size:16px;margin:0 0 12px}.field{display:grid;gap:7px}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select,.field textarea{width:100%;background:#111b1d;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;min-height:44px}.field textarea{resize:vertical}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}.sessionbox{margin-top:15px;padding:14px;border:1px solid #3d5d4e;background:#14251e;border-radius:16px}.sessionbox.active{border-color:#6bc798}.timer{font-size:30px;font-weight:850;color:var(--green);font-variant-numeric:tabular-nums}.note{border-right:3px solid var(--gold);padding:10px 12px;background:#342b1b55;border-radius:8px;color:#f6e1b5;font-size:12px;line-height:1.7}.urge{border-color:#635736;background:linear-gradient(145deg,#2c2b22,#1e2727)}.breath{margin:15px auto 6px;width:134px;height:134px;border-radius:50%;border:1px solid #639579;background:#244737;display:grid;place-items:center;text-align:center;box-shadow:0 0 0 10px #8de0b411}.breath strong{font-size:29px;display:block}.breath span{font-size:11px;color:#c6e5d3}.empty{color:var(--muted);font-size:13px;padding:14px;text-align:center;border:1px dashed var(--line);border-radius:14px}.log{display:grid;gap:8px;max-height:250px;overflow:auto}.logitem{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;background:#111b1d;border-radius:12px;font-size:12px}.logitem span:last-child{color:var(--muted);white-space:nowrap}.bars{height:108px;display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:9px;margin-top:8px}.barcol{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px}.bar{width:min(28px,80%);height:4px;min-height:4px;background:var(--green2);border-radius:9px 9px 3px 3px}.bar.today{background:var(--gold)}.barlabel,.barvalue{font-size:10px;color:var(--muted)}.journal-list{display:grid;gap:8px;max-height:260px;overflow:auto}.journal-entry{padding:11px;border:1px solid var(--line);background:#111b1d;border-radius:12px}.journal-entry time{display:block;color:var(--green);font-size:11px;margin-bottom:5px}.journal-entry p{margin:0;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}.tools{display:flex;gap:8px;flex-wrap:wrap}.fineprint{font-size:11px;color:var(--muted);line-height:1.7}.toast{position:fixed;inset:auto 14px calc(14px + env(safe-area-inset-bottom)) 14px;margin:auto;width:max-content;max-width:calc(100% - 28px);background:#e4f5eb;color:#153423;padding:12px 16px;border-radius:13px;font-size:13px;font-weight:750;box-shadow:0 12px 30px #0005;z-index:10;display:none}.toast.show{display:block}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}footer{padding:10px 3px}.hidden{display:none!important}
+@media(max-width:480px){.wrap{width:min(100% - 20px,720px);padding-top:12px}.card{padding:16px}.hero{padding:18px}.hero h2{font-size:20px}.grid3{gap:7px}.stat{padding:11px}.stat b{font-size:17px}.formrow{grid-template-columns:1fr 1fr}.top{padding-bottom:14px}.top .btn{padding:8px 9px;font-size:12px}}
+</style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
-    
-    <header class="cyber-glass sticky top-0 z-40 p-4 border-b border-slate-800">
-        <div class="max-w-md mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3 space-x-reverse">
-                <div class="w-11 h-11 rounded-2xl bg-slate-900 flex items-center justify-center shield-glow overflow-hidden border border-emerald-500/40">
-                    <img src="./icon.png" alt="Mon_77 Guard Icon" class="w-full h-full object-cover">
-                </div>
-                <div>
-                    <h1 class="font-black text-base tracking-wide bg-gradient-to-r from-emerald-400 to-teal-200 bg-clip-text text-transparent">Mon_77 app Guard</h1>
-                    <span class="text-[10px] text-slate-400 font-medium">حارس... يحمي جهازك، ويصون خصوصيتك، ويعينك على حماية نفسك</span>
-                </div>
-            </div>
-            <button onclick="openModal('installModal')" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-lg flex items-center space-x-1 space-x-reverse animate-pulse">
-                <i class="fa-solid fa-download ml-1"></i> تثبيت
-            </button>
-        </div>
-    </header>
-
-    <main class="max-w-md mx-auto p-4 space-y-5 pb-20">
-        
-        <div class="cyber-glass border border-emerald-500/40 rounded-3xl p-5 space-y-3 shadow-2xl relative overflow-hidden">
-            <div class="flex items-center space-x-2 space-x-reverse text-emerald-400 border-b border-slate-800 pb-2.5">
-                <i class="fa-solid fa-shield-halved text-lg"></i>
-                <h3 class="font-bold text-xs">رؤية حارس الثلاثية</h3>
-            </div>
-            <p class="text-xs text-slate-200 leading-relaxed font-semibold">
-                «حارس... يحمي جهازك، ويصون خصوصيتك، ويعينك على حماية نفسك من الاستعمال الرقمي الضار».
-            </p>
-        </div>
-
-        <div class="cyber-glass border border-slate-800 rounded-3xl p-5 space-y-3 shadow-2xl relative overflow-hidden">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
-                <div class="flex items-center space-x-2 space-x-reverse text-amber-400">
-                    <i class="fa-solid fa-lightbulb text-lg"></i>
-                    <h3 class="font-bold text-xs">إضاءات إيمانية وصحية وأخلاقية</h3>
-                </div>
-                <button onclick="changeTip()" type="button" class="text-xs text-slate-400 hover:text-emerald-400 bg-slate-900 border border-slate-800 px-2.5 py-1 rounded-lg">
-                    <i class="fa-solid fa-rotate-right ml-1"></i> نصيحة أخرى
-                </button>
-            </div>
-            <div id="tipContainer" class="text-xs text-slate-200 leading-relaxed min-h-[50px] flex items-center font-medium">
-                إن الله يراقبك في السر والعلن؛ فاجعل هاتفك شاهداً لك لا عليك، وغض بصرك عما لا يرضيه.
-            </div>
-        </div>
-
-        <div class="cyber-glass border border-amber-500/40 rounded-3xl p-5 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <div class="flex items-center space-x-2 space-x-reverse">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center border border-amber-500/30">
-                        <i class="fa-solid fa-hourglass-half text-lg"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-sm text-amber-300">مؤقت المحرك الحصين</h3>
-                        <p id="stateBadgeText" class="text-[11px] text-slate-400">مقاوم للتلاعب والتحديث</p>
-                    </div>
-                </div>
-                <span id="timerStatusBadge" class="text-[11px] font-bold bg-emerald-500/20 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/30">نشط الآن</span>
-            </div>
-
-            <div class="bg-slate-950/80 rounded-2xl p-4 text-center space-y-2 border border-slate-800">
-                <div id="countdownLabel" class="text-xs text-slate-400">الاستخدام المتبقي لليوم:</div>
-                <div id="countdownDisplay" class="text-3xl font-black text-amber-400 tracking-wider">30:00</div>
-                
-                <div class="flex justify-between items-center pt-2 text-xs text-slate-300 border-t border-slate-800/60 mt-2">
-                    <span>المهلات اليومية المتبقية:</span>
-                    <span id="gracesLeftLabel" class="font-bold text-emerald-400">2 من 2</span>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-                <button onclick="handleRequestGrace()" type="button" class="py-2.5 bg-gradient-to-r from-amber-600 to-amber-500 text-white text-xs font-bold rounded-xl shadow">
-                    <i class="fa-solid fa-hourglass-start ml-1"></i> طلب مهلة استثنائية
-                </button>
-                <button onclick="setPinCode()" type="button" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl border border-slate-700">
-                    <i class="fa-solid fa-key ml-1"></i> رمز الأمان PIN
-                </button>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3">
-            <button onclick="openModal('nightModal')" type="button" class="w-full text-right cyber-glass border border-indigo-500/30 p-4 rounded-2xl space-y-2 shadow active:scale-95 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
-                    <i class="fa-solid fa-moon"></i>
-                </div>
-                <div class="font-bold text-sm text-slate-200">الدرع الخاشع</div>
-                <div class="text-[11px] text-slate-400">قفل النوم وأذكار المساء</div>
-            </button>
-
-            <button onclick="openModal('journalModal')" type="button" class="w-full text-right cyber-glass border border-purple-500/30 p-4 rounded-2xl space-y-2 shadow active:scale-95 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center border border-purple-500/30">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                </div>
-                <div class="font-bold text-sm text-slate-200">دفتر المحاسبة</div>
-                <div class="text-[11px] text-slate-400">سجل الخواطر والعهود</div>
-            </button>
-
-            <button onclick="openModal('healthModal')" type="button" class="w-full text-right cyber-glass border border-teal-500/30 p-4 rounded-2xl space-y-2 shadow active:scale-95 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center border border-teal-500/30">
-                    <i class="fa-solid fa-eye"></i>
-                </div>
-                <div class="font-bold text-sm text-slate-200">صحة العين والعقل</div>
-                <div class="text-[11px] text-slate-400">تمارين الراحة البصرية</div>
-            </button>
-
-            <button onclick="shareApp()" type="button" class="w-full text-right cyber-glass border border-rose-500/30 p-4 rounded-2xl space-y-2 shadow active:scale-95 transition-all">
-                <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center border border-rose-500/30">
-                    <i class="fa-solid fa-share-nodes"></i>
-                </div>
-                <div class="font-bold text-sm text-slate-200">وسام الالتزام</div>
-                <div class="text-[11px] text-slate-400">نشر الإنجاز والتوعية</div>
-            </button>
-        </div>
-
-        <div class="cyber-glass border border-slate-800 rounded-2xl p-4 space-y-3 shadow-xl">
-            <h3 class="font-bold text-xs text-slate-200 flex items-center">
-                <i class="fa-solid fa-magnifying-glass-shield text-emerald-400 ml-2"></i> فحص النطاقات وحماية الخصوصية
-            </h3>
-            <div class="flex space-x-2 space-x-reverse">
-                <input type="text" id="checkInput" placeholder="أدخل الرابط المراد فحصه..." class="flex-1 bg-slate-950/80 border border-slate-800 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-emerald-500 text-white">
-                <button onclick="checkDomain()" type="button" class="bg-gradient-to-r from-emerald-600 to-teal-600 px-4 py-2 rounded-xl text-xs font-bold text-white shadow">فحص</button>
-            </div>
-            <div id="checkResult" class="hidden text-xs p-3 rounded-xl border font-medium space-y-1"></div>
-        </div>
-
-    </main>
-
-    <div id="strictSafeModeScreen" class="modal fixed inset-0 bg-slate-950 z-[999] flex-col items-center justify-center p-6 text-center space-y-6">
-        <div class="w-24 h-24 rounded-full bg-red-600/20 text-red-500 flex items-center justify-center border-2 border-red-500/40 shadow-2xl animate-pulse">
-            <i class="fa-solid fa-lock text-4xl"></i>
-        </div>
-        <div class="space-y-2 max-w-xs">
-            <h2 class="text-xl font-black text-red-400">الوضع الآمن الصارم (Mon_77 Guard)</h2>
-            <p class="text-xs text-slate-300 leading-relaxed">انتهى وقت الاستخدام اليومي بالكامل. تم إغلاق التطبيق ومنع التجاوز حفاظاً على وقتك ودينك:</p>
-        </div>
-        <div class="cyber-glass border border-slate-800 rounded-2xl p-4 w-full max-w-xs space-y-3">
-            <div class="grid grid-cols-2 gap-3 text-xs">
-                <a href="tel:" class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center space-x-2 space-x-reverse text-emerald-400">
-                    <i class="fa-solid fa-phone"></i> <span>المكالمات</span>
-                </a>
-                <a href="sms:" class="p-3 bg-slate-900 rounded-xl border border-slate-800 flex items-center justify-center space-x-2 space-x-reverse text-blue-400">
-                    <i class="fa-solid fa-comment-sms"></i> <span>الرسائل</span>
-                </a>
-            </div>
-        </div>
-        <div class="space-y-2 w-full max-w-xs">
-            <button onclick="handleStrictRequestGrace()" type="button" class="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-500 text-white text-xs font-bold rounded-xl shadow">طلب مهلة استثنائية (مراقبة السبب)</button>
-            <button onclick="unlockStrictPinCode()" type="button" class="w-full py-2.5 bg-slate-900 text-slate-200 text-xs font-bold rounded-xl border border-slate-800">فتح برمز أمان PIN</button>
-        </div>
-    </div>
-
-    <div id="installModal" class="modal fixed inset-0 bg-slate-950/85 z-50 items-center justify-center p-4">
-        <div class="cyber-glass border border-slate-800 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="font-bold text-base text-emerald-400">تثبيت التطبيق PWA</h3>
-                <button onclick="closeModal('installModal')" class="text-slate-400 hover:text-white p-1" type="button"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">اضغط على القائمة (النقاط الثلاث) ثم اختر <b class="text-emerald-400">"تثبيت التطبيق"</b> أو <b class="text-emerald-400">"الإضافة إلى الشاشة الرئيسية"</b> لتثبيته بأيقونته الجديدة.</p>
-            <button onclick="closeModal('installModal')" class="w-full py-2.5 bg-emerald-600 rounded-xl text-xs font-bold text-white shadow" type="button">حسناً</button>
-        </div>
-    </div>
-
-    <div id="nightModal" class="modal fixed inset-0 bg-slate-950/85 z-50 items-center justify-center p-4">
-        <div class="cyber-glass border border-indigo-500/40 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="font-bold text-base text-indigo-400">الدرع الخاشع وقفل النوم</h3>
-                <button onclick="closeModal('nightModal')" class="text-slate-400 hover:text-white p-1" type="button"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">يُنصح بإغلاق الهاتف قبل النوم لتجنب الضوء الأزرق الضار.<br><br><b>أذكار النوم:</b> باسمك ربي وضعت جنبي وبك أرفعه...</p>
-            <button onclick="closeModal('nightModal')" class="w-full py-2.5 bg-indigo-600 rounded-xl text-xs font-bold text-white shadow" type="button">إغلاق</button>
-        </div>
-    </div>
-
-    <div id="journalModal" class="modal fixed inset-0 bg-slate-950/85 z-50 items-center justify-center p-4">
-        <div class="cyber-glass border border-purple-500/40 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="font-bold text-base text-purple-400">دفتر المحاسبة والعهود</h3>
-                <button onclick="closeModal('journalModal')" class="text-slate-400 hover:text-white p-1" type="button"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <textarea id="journalNote" rows="3" placeholder="اكتب عهدك مع نفسك اليوم..." class="w-full bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-purple-500"></textarea>
-            <button onclick="saveJournalNote()" type="button" class="w-full py-2 bg-purple-600 rounded-xl text-xs font-bold text-white shadow">حفظ السجل محلياً</button>
-            <div id="journalHistory" class="text-[11px] text-slate-400 max-h-32 overflow-y-auto space-y-1"></div>
-        </div>
-    </div>
-
-    <div id="healthModal" class="modal fixed inset-0 bg-slate-950/85 z-50 items-center justify-center p-4">
-        <div class="cyber-glass border border-teal-500/40 rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
-            <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="font-bold text-base text-teal-400">صحة العين والراحة العقلية</h3>
-                <button onclick="closeModal('healthModal')" class="text-slate-400 hover:text-white p-1" type="button"><i class="fa-solid fa-xmark text-lg"></i></button>
-            </div>
-            <p class="text-xs text-slate-300 leading-relaxed">قاعدة 20-20-20: كل 20 دقيقة انظر إلى شيء يبعد 20 قدماً لمدة 20 ثانية لتخفيف إجهاد العين.</p>
-            <button onclick="closeModal('healthModal')" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 rounded-xl text-xs font-bold text-white shadow" type="button">فهمت</button>
-        </div>
-    </div>
-
-    <script src="./GuardStateMachine.js"></script>
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
-        }
-
-        const guardEngine = new GuardStateMachine({
-            dailyLimitMinutes: 30,
-            maxDailyGraces: 2,
-            defaultGraceMinutes: 10
-        });
-
-        guardEngine.onTickCallback = function(status) {
-            document.getElementById("countdownDisplay").innerText = status.formattedRemaining;
-            document.getElementById("gracesLeftLabel").innerText = `${status.gracesLeftToday} من 2`;
-
-            const statusBadge = document.getElementById("timerStatusBadge");
-            const countdownLabel = document.getElementById("countdownLabel");
-
-            if (status.state === 'GRACE') {
-                statusBadge.className = "text-[11px] font-bold bg-amber-500/20 text-amber-400 px-2.5 py-1 rounded-full border border-amber-500/30";
-                statusBadge.innerText = "مهلة نشطة";
-                countdownLabel.innerText = "الوقت المتبقي للمهلة الاستثنائية:";
-            } else if (status.state === 'RESTRICTED') {
-                statusBadge.className = "text-[11px] font-bold bg-red-500/20 text-red-400 px-2.5 py-1 rounded-full border border-red-500/30";
-                statusBadge.innerText = "مقيّد (الوضع الآمن الصارم)";
-                countdownLabel.innerText = "انتهى الوقت المسموح به:";
-            } else {
-                statusBadge.className = "text-[11px] font-bold bg-emerald-500/20 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-500/30";
-                statusBadge.innerText = "نشط الآن";
-                countdownLabel.innerText = "الاستخدام المتبقي لليوم:";
-            }
-
-            const strictScreen = document.getElementById("strictSafeModeScreen");
-            if (status.isRestricted) {
-                strictScreen.classList.add("active");
-            } else {
-                strictScreen.classList.remove("active");
-            }
-        };
-
-        function handleRequestGrace() {
-            const reason = prompt("ما هو السبب الطارئ لطلب مهلة إضافية؟");
-            if (reason !== null) {
-                const res = guardEngine.requestGracePeriod(10, reason);
-                alert(res.message);
-            }
-        }
-
-        function handleStrictRequestGrace() {
-            const reason = prompt("🛡️ الوضع الآمن الصارم: يجب ذكر سبب حقيقي ومقنع جداً لطلب المهلة:");
-            if (reason !== null) {
-                const res = guardEngine.requestGracePeriod(10, reason);
-                alert(res.message);
-            }
-        }
-
-        let savedPin = localStorage.getItem("mon_pin") || "1234";
-
-        function setPinCode() {
-            let oldP = prompt("أدخل رمز PIN الحالي:");
-            if (oldP === savedPin) {
-                let newP = prompt("أدخل رمز PIN الجديد:");
-                if (newP && newP.length >= 4) {
-                    savedPin = newP;
-                    localStorage.setItem("mon_pin", newP);
-                    alert("✅ تم تغيير رمز PIN بنجاح!");
-                } else {
-                    alert("❌ الرمز الجديد قصير جداً.");
-                }
-            } else if (oldP !== null) {
-                alert("❌ رمز PIN الحالي غير صحيح!");
-            }
-        }
-
-        function unlockStrictPinCode() {
-            let p = prompt("🔒 أدخل رمز PIN السري لفتح الوضع الآمن الصارم:");
-            if (p === savedPin) {
-                document.getElementById("strictSafeModeScreen").classList.remove("active");
-                guardEngine.requestGracePeriod(10, "فك القفل الصارم بـ PIN");
-                alert("🔓 تم فك القفل الصارم بنجاح!");
-            } else if (p !== null) {
-                alert("❌ رمز PIN خطأ! الوضع الآمن مستمر في الحماية.");
-            }
-        }
-
-        const tips = [
-            "إن الله يراقبك في السر والعلن؛ فاجعل هاتفك شاهداً لك لا عليك، وغض بصرك عما لا يرضيه.",
-            "صحة عينيك نعمَة؛ اتبع قاعدة (20-20-20) وأرح بصرك باستمرار أثناء التصفح.",
-            "الحفاظ على الأخلاق والرفعة يبدأ من السيطرة على النفس واختيار ما تنظر إليه بحكمة.",
-            "عقلك كنز ثمين؛ لا ترهقه بكثرة التشتت والتصفح السلبي، واجعله ينبض بالنافع والمفيد.",
-            "ومن يتق الله يجعل له مخرجا؛ التقوى هي الحصن الأمني الأقوى في العالم الرقمي."
-        ];
-
-        let tipIdx = 0;
-        function changeTip() {
-            tipIdx = (tipIdx + 1) % tips.length;
-            document.getElementById("tipContainer").innerText = tips[tipIdx];
-        }
-
-        function openModal(id) {
-            document.getElementById(id).classList.add("active");
-            if(id === 'journalModal') loadJournalHistory();
-        }
-
-        function closeModal(id) {
-            document.getElementById(id).classList.remove("active");
-        }
-
-        function shareApp() {
-            if(navigator.share) {
-                navigator.share({title: 'Mon_77 Guard', text: 'تطبيق حارس: يحمي جهازك، ويصون خصوصيتك، ويعينك على حماية نفسك', url: window.location.href}).catch(()=>{});
-            } else {
-                alert("رابط التطبيق جاهز للمشاركة!");
-            }
-        }
-
-        function saveJournalNote() {
-            let note = document.getElementById("journalNote").value.trim();
-            if(note) {
-                let notes = JSON.parse(localStorage.getItem("mon_journals") || "[]");
-                notes.unshift({text: note, date: new Date().toLocaleString('ar-EG')});
-                localStorage.setItem("mon_journals", JSON.stringify(notes));
-                document.getElementById("journalNote").value = "";
-                loadJournalHistory();
-                alert("✅ تم حفظ العهد في دفتر المحاسبة!");
-            }
-        }
-
-        function loadJournalHistory() {
-            let container = document.getElementById("journalHistory");
-            let notes = JSON.parse(localStorage.getItem("mon_journals") || "[]");
-            container.innerHTML = notes.map(n => `<div class="p-2 bg-slate-900 rounded-lg border border-slate-800 mb-1"><b>${n.date}:</b> ${n.text}</div>`).join('');
-        }
-
-        function checkDomain() {
-            let val = document.getElementById("checkInput").value.trim().toLowerCase();
-            let res = document.getElementById("checkResult");
-            res.classList.remove("hidden");
-            if(!val) {
-                res.className = "text-xs p-3 rounded-xl border bg-amber-950 text-amber-300";
-                res.innerHTML = "⚠️ أدخل نطاقاً صحيحاً لفحصه.";
-                return;
-            }
-            let blockedKeywords = ['porn', 'xxx', 'sex', 'adult', 'nsfw', 'pata', '18+', 'gambling', 'bet'];
-            let isDangerous = blockedKeywords.some(w => val.includes(w));
-
-            if(isDangerous) {
-                res.className = "text-xs p-3 rounded-xl border bg-red-950 text-red-200 shield-glow";
-                res.innerHTML = "🛡️ تحذير درع Mon_77: تم رصد محتوى خطير أو محظور وتم تفعيل الحماية!";
-            } else {
-                res.className = "text-xs p-3 rounded-xl border bg-emerald-950 text-emerald-200";
-                res.innerHTML = "✅ النطاق آمن ونظيف، ودرع الخصوصية نشط لحمايتك.";
-            }
-        }
-    </script>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="mark" aria-hidden="true">ح</div><div><h1>حارس</h1><p>رفيقك لاستخدام أهدأ وأكثر وعيًا</p></div></div><button class="btn small soft" id="exportBtn" type="button">نسخة احتياطية</button></header>
+<main class="stack">
+<section class="card hero"><div class="eyebrow" id="dateLabel">مساحة صغيرة لاستعادة اختيارك</div><h2>ليس المطلوب أن تمنع نفسك بالقوة، بل أن تستخدم الهاتف لسبب تختاره.</h2><p>ابدأ جلسة واعية، حدّد وقتًا تقريبيًا، ثم راجع يومك بلطف. التقدم هو أن تستعيد الاختيار، لا أن تكون مثاليًا.</p></section>
+<section class="card" aria-labelledby="todayTitle"><div class="row"><div><h3 id="todayTitle">استخدامك المسجّل اليوم</h3><div><span class="metric" id="todayTime">0 د</span> <span class="submetric" id="goalText">من هدفك اليومي</span></div></div><span class="submetric" id="percentText">0%</span></div><div class="progress" role="progressbar" aria-label="التقدم نحو الحد اليومي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div><div class="row wrapline"><span class="submetric" id="leftText">ابدأ بتسجيل جلسة استخدامك</span><button class="btn small soft" id="goalEditBtn" type="button">تعديل الهدف</button></div></section>
+<section class="card"><div class="row wrapline"><div><h3>جلسة مقصودة</h3><div class="submetric">اكتب ما جئت لأجله قبل فتح التطبيقات الأخرى.</div></div></div><div class="formrow" style="margin-top:14px"><div class="field"><label for="intentInput">نيّتي من استخدام الهاتف</label><input id="intentInput" maxlength="80" placeholder="مثال: الرد على رسالة مهمة"></div><div class="field"><label for="sessionLength">مدة الجلسة</label><select id="sessionLength"><option value="5">5 دقائق</option><option value="10">10 دقائق</option><option value="15" selected>15 دقيقة</option><option value="20">20 دقيقة</option><option value="25">25 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">60 دقيقة</option></select></div></div><div class="actions"><button class="btn primary" id="startBtn" type="button">ابدأ جلسة واعية</button></div><div id="activeSession" class="sessionbox hidden" aria-live="polite"><div class="row"><div><div class="eyebrow">الجلسة جارية</div><div id="activeIntent" style="font-weight:750;margin-top:4px"></div></div><div class="timer" id="timerDisplay">15:00</div></div><p class="fineprint" id="sessionHint" style="margin:8px 0 0">المؤقت للتذكير الشخصي فقط، ولا يقفل التطبيقات.</p><div class="actions"><button class="btn small" id="finishBtn" type="button">أنهِ الجلسة الآن</button></div></div></section>
+<section class="grid2"><div class="stat"><b id="sessionsCount">0</b><span>جلسات مسجّلة اليوم</span></div><div class="stat"><b id="streakValue">—</b><span>الإنجاز: ضمن هدف اليوم</span></div></section>
+<section class="card"><div class="row"><h3 style="margin:0">الأيام السبعة الماضية</h3><span class="submetric">دقائق مسجّلة</span></div><div class="bars" id="weekBars" aria-label="رسم وقت الاستخدام في آخر سبعة أيام"></div></section>
+<section class="card urge"><div class="eyebrow" style="color:var(--gold)">حين تشعر باندفاع لفتح الهاتف</div><h3 style="margin:7px 0">خذ وقفة قصيرة قبل أن تقرر</h3><p class="muted" style="margin:0">أجّل القرار 90 ثانية. تنفّس ببطء، ثم اسأل نفسك: ما الذي أحتاجه الآن فعلًا؟ يمكنك بعدها اختيار استخدام الهاتف بلا لوم.</p><div id="urgeIdle" class="actions"><button class="btn" id="pauseBtn" type="button">ابدأ وقفة التسعين ثانية</button><button class="btn soft" id="urgeLogBtn" type="button">سجّل أنني تجاوزت الاندفاع</button></div><div id="urgeActive" class="hidden" aria-live="polite"><div class="breath"><div><strong id="urgeCountdown">90</strong><span id="breathCue">خذ شهيقًا هادئًا</span></div></div><div class="row wrapline"><span class="submetric" id="urgePrompt">ضع الهاتف جانبًا إن أمكن.</span><div class="actions" style="margin:0"><button class="btn small" id="urgePassedBtn" type="button">هدأ الاندفاع</button><button class="btn small soft" id="urgeEndBtn" type="button">أنهِ الوقفة</button></div></div></div><p id="urgeFeedback" class="fineprint" aria-live="polite"></p></section>
+<section class="card"><div class="row wrapline"><div><h3 style="margin:0">دفتر ملاحظاتي</h3><div class="submetric" style="margin-top:4px">اكتب ما لاحظته أو ما تريد تغييره غدًا.</div></div></div><div class="field" style="margin-top:13px"><label class="sr" for="journalInput">ملاحظة يومية</label><textarea id="journalInput" rows="3" maxlength="1200" placeholder="ما الموقف الذي جذبك للهاتف؟ وما الذي ساعدك؟"></textarea></div><div class="actions"><button class="btn" id="saveNoteBtn" type="button">أضف الملاحظة</button></div><div class="journal-list" id="journalList" style="margin-top:13px"></div></section>
+<section class="card"><h3>بياناتك وخصوصيتك</h3><p class="fineprint">تُحفظ الجلسات والملاحظات محليًا في متصفح هذا الجهاز فقط. لا يوجد حساب أو مزامنة أو تشفير؛ قد تُفقد البيانات عند مسح بيانات المتصفح، وقد يستطيع من يستخدم الجهاز الاطلاع عليها. استخدم النسخة الاحتياطية للاحتفاظ بنسخة.</p><div class="tools"><button class="btn small" id="exportBtn2" type="button">تصدير نسخة JSON</button><label class="btn small" for="importFile" style="display:inline-flex;align-items:center">استيراد نسخة</label><input id="importFile" type="file" accept="application/json,.json" class="hidden"><button class="btn small danger" id="clearBtn" type="button">مسح بيانات حارس</button></div></section>
+<footer class="fineprint"><p id="offlineStatus" aria-live="polite">للاستخدام دون إنترنت، انشر الحزمة على GitHub Pages وافتحها مرة عبر الإنترنت لإكمال التخزين المحلي.</p>حدود صريحة: هذا الملف لا يستطيع مراقبة وقت استخدام الهاتف أو التطبيقات الأخرى، ولا يحجب المواقع أو يفرض قفلًا. هو سجلّ ومساعد سلوكي شخصي. لتقييد حقيقي استخدم إعدادات «الرفاهية الرقمية» في Android أو أدوات النظام.</footer>
+</main></div><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(()=>{
+'use strict';
+const APP_KEY='mon_guard_v2';
+const JOURNAL_KEY='mon_journals';
+const MAX_SESSIONS=5000, MAX_NOTES=500;
+const $=id=>document.getElementById(id);
+const safeRead=(key,fallback)=>{try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(_){return fallback}};
+const validDate=s=>typeof s==='string'&&Number.isFinite(Date.parse(s));
+const initial=()=>({version:2,settings:{goalMinutes:120},sessions:[],active:null,urges:[]});
+function normalize(raw){const s=initial();if(!raw||typeof raw!=='object')return s;const g=Number(raw.settings?.goalMinutes);if(Number.isFinite(g))s.settings.goalMinutes=Math.min(720,Math.max(15,Math.round(g)));if(Array.isArray(raw.sessions))s.sessions=raw.sessions.slice(-MAX_SESSIONS).filter(x=>x&&validDate(x.start)&&validDate(x.end)&&Date.parse(x.end)>=Date.parse(x.start)).map(x=>({start:x.start,end:x.end,intent:typeof x.intent==='string'?x.intent.slice(0,80):'',plannedMinutes:Math.min(180,Math.max(1,Number(x.plannedMinutes)||15))}));if(raw.active&&validDate(raw.active.start)&&Number.isFinite(Number(raw.active.plannedMinutes))){s.active={start:raw.active.start,plannedMinutes:Math.min(180,Math.max(1,Number(raw.active.plannedMinutes))),intent:typeof raw.active.intent==='string'?raw.active.intent.slice(0,80):''};const deadline=Date.parse(s.active.start)+s.active.plannedMinutes*60000;if(deadline<=Date.now()){s.sessions.push({start:s.active.start,end:new Date(deadline).toISOString(),intent:s.active.intent,plannedMinutes:s.active.plannedMinutes});s.active=null}}if(Array.isArray(raw.urges))s.urges=raw.urges.slice(-1000).filter(x=>x&&validDate(x.at)&&['passed','resisted','ended'].includes(x.result)).map(x=>({at:x.at,result:x.result}));return s}
+let state=normalize(safeRead(APP_KEY,null));
+function persist(){try{localStorage.setItem(APP_KEY,JSON.stringify(state));return true}catch(_){toast('تعذّر الحفظ. قد تكون مساحة المتصفح ممتلئة.');return false}}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('show'),2600)}
+function dayStart(d=new Date()){const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()}
+function dayEnd(d=new Date()){const x=new Date(d);x.setHours(24,0,0,0);return x.getTime()}
+function durationForDay(start,end,day){const a=Math.max(Date.parse(start),dayStart(day));const b=Math.min(Date.parse(end),dayEnd(day));return Math.max(0,b-a)}
+function todayMs(){const now=Date.now(),day=new Date();let total=0;for(const x of state.sessions)total+=durationForDay(x.start,x.end,day);if(state.active){const start=Date.parse(state.active.start),end=Math.min(now,start+state.active.plannedMinutes*60000);if(end>start)total+=durationForDay(new Date(start).toISOString(),new Date(end).toISOString(),day)}return total}
+function fmt(ms){const mins=Math.floor(Math.max(0,ms)/60000);if(mins<1&&ms>0)return 'أقل من دقيقة';const h=Math.floor(mins/60),m=mins%60;return h?`${h} س ${m} د`:`${mins} د`}
+function clock(ms){const sec=Math.max(0,Math.ceil(ms/1000));return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`}
+function sameDay(a,b){return dayStart(new Date(a))===dayStart(new Date(b))}
+function todaysSessions(){const today=new Date(),activeCount=state.active&&durationForDay(state.active.start,new Date(Math.min(Date.now(),Date.parse(state.active.start)+state.active.plannedMinutes*60000)).toISOString(),today)>0?1:0;return state.sessions.filter(x=>durationForDay(x.start,x.end,today)>0).length+activeCount}
+function dayMinutes(offset){const d=new Date();d.setDate(d.getDate()-offset);let ms=0;for(const x of state.sessions)ms+=durationForDay(x.start,x.end,d);if(state.active){const a=Date.parse(state.active.start),b=Math.min(Date.now(),a+state.active.plannedMinutes*60000);if(b>a)ms+=durationForDay(new Date(a).toISOString(),new Date(b).toISOString(),d)}return Math.round(ms/60000)}
+function renderWeek(){const root=$('weekBars');root.replaceChildren();const names=['أحد','اثن','ثلا','أرب','خمي','جمع','سبت'];const vals=Array.from({length:7},(_,i)=>dayMinutes(6-i));const max=Math.max(state.settings.goalMinutes,...vals,1);for(let i=0;i<7;i++){const date=new Date();date.setDate(date.getDate()-(6-i));const col=document.createElement('div');col.className='barcol';const value=document.createElement('span');value.className='barvalue';value.textContent=vals[i]?String(vals[i]):'0';const bar=document.createElement('div');bar.className='bar'+(i===6?' today':'');bar.style.height=Math.max(4,Math.min(76,vals[i]/max*76))+'px';bar.title=`${names[date.getDay()]}: ${vals[i]} دقيقة`;const label=document.createElement('span');label.className='barlabel';label.textContent=names[date.getDay()];col.append(value,bar,label);root.append(col)}}
+function render(){const now=new Date();$('dateLabel').textContent=now.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long'});const used=todayMs(),goal=state.settings.goalMinutes*60000,pct=goal?Math.round(used/goal*100):0;$('todayTime').textContent=fmt(used);$('goalText').textContent=`من هدف ${state.settings.goalMinutes} دقيقة`;$('percentText').textContent=`${pct}%`;const capped=Math.min(100,pct);$('progressFill').style.width=capped+'%';$('progressBar').setAttribute('aria-valuenow',String(capped));$('leftText').textContent=used>=goal?'وصلت لهدفك؛ يمكنك التوقف أو المتابعة بوعي.':`متبقٍ ${fmt(goal-used)} حتى هدفك اليومي`;$('sessionsCount').textContent=String(todaysSessions());$('streakValue').textContent=used<=goal?'ضمن الهدف':'تجاوزته اليوم';if(state.active){$('activeSession').classList.remove('hidden');$('startBtn').disabled=true;$('startBtn').textContent='الجلسة جارية';$('activeIntent').textContent=state.active.intent||'استخدام بلا نية مكتوبة';const deadline=Date.parse(state.active.start)+state.active.plannedMinutes*60000;const remaining=deadline-Date.now();$('timerDisplay').textContent=clock(remaining);$('sessionHint').textContent=remaining>0?`ينتهي التذكير عند ${new Date(deadline).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})}. لا يُغلق التطبيقات.`:'انتهى الوقت المحدد؛ أوقف الجلسة لتسجيلها.';if(remaining<=0)finishSession(true)}else{$('activeSession').classList.add('hidden');$('startBtn').disabled=false;$('startBtn').textContent='ابدأ جلسة واعية'}renderWeek();renderJournal()}
+function finishSession(auto=false){if(!state.active)return;const a=state.active,start=Date.parse(a.start),end=Math.min(Date.now(),start+a.plannedMinutes*60000);if(end>start)state.sessions.push({start:a.start,end:new Date(end).toISOString(),intent:a.intent,plannedMinutes:a.plannedMinutes});state.sessions=state.sessions.slice(-MAX_SESSIONS);state.active=null;persist();render();toast(auto?'انتهى وقت التذكير. سجّلت الجلسة؛ خذ لحظة قبل المتابعة.':'سُجّلت الجلسة. أحسنت في التوقف والمراجعة.')}
+$('startBtn').addEventListener('click',()=>{if(state.active)return;const mins=Number($('sessionLength').value);if(![5,10,15,20,25,30,45,60].includes(mins)){toast('اختر مدة صحيحة.');return}state.active={start:new Date().toISOString(),plannedMinutes:mins,intent:$('intentInput').value.trim().slice(0,80)};persist();render();toast('بدأت الجلسة. تذكّر: المؤقت لا يقفل الهاتف.')});$('finishBtn').addEventListener('click',()=>finishSession(false));$('goalEditBtn').addEventListener('click',()=>{const raw=prompt('حدد هدفًا يوميًا بالدقائق (من 15 إلى 720):',String(state.settings.goalMinutes));if(raw===null)return;const v=Number(raw);if(!Number.isInteger(v)||v<15||v>720){toast('أدخل رقمًا صحيحًا بين 15 و720.');return}state.settings.goalMinutes=v;persist();render();toast('تم تحديث هدفك اليومي.')});
+function localNotes(){const v=safeRead(JOURNAL_KEY,[]);if(!Array.isArray(v))return[];return v.slice(0,MAX_NOTES).filter(n=>n&&typeof n==='object'&&typeof n.text==='string').map(n=>({text:n.text.slice(0,1200),date:typeof n.date==='string'?n.date:'ملاحظة سابقة'}))}
+function renderJournal(){const root=$('journalList');root.replaceChildren();const notes=localNotes();if(!notes.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='لا توجد ملاحظات بعد. يمكنك البدء بسطر واحد.';root.append(empty);return}for(const item of notes.slice(0,30)){const box=document.createElement('article');box.className='journal-entry';const time=document.createElement('time');time.textContent=item.date;const p=document.createElement('p');p.textContent=item.text;box.append(time,p);root.append(box)}}
+$('saveNoteBtn').addEventListener('click',()=>{const text=$('journalInput').value.trim();if(!text){toast('اكتب ملاحظة قصيرة أولًا.');return}const notes=localNotes();notes.unshift({text,date:new Date().toLocaleString('ar-EG')});try{localStorage.setItem(JOURNAL_KEY,JSON.stringify(notes.slice(0,MAX_NOTES)));$('journalInput').value='';renderJournal();toast('حُفظت الملاحظة على هذا الجهاز.')}catch(_){toast('تعذّر حفظ الملاحظة في المتصفح.')}});
+let urgeEnd=0,urgeTick=null;function startUrge(){urgeEnd=Date.now()+90000;$('urgeIdle').classList.add('hidden');$('urgeActive').classList.remove('hidden');$('urgeFeedback').textContent='';updateUrge();clearInterval(urgeTick);urgeTick=setInterval(updateUrge,250)}function updateUrge(){const left=Math.max(0,Math.ceil((urgeEnd-Date.now())/1000));$('urgeCountdown').textContent=String(left);$('breathCue').textContent=left%8<4?'خذ شهيقًا هادئًا':'أخرج النفس ببطء';if(!left){clearInterval(urgeTick);$('urgePrompt').textContent='اكتملت الوقفة. اختر ما يناسبك الآن.';$('urgePassedBtn').disabled=false}}
+function recordUrge(result){state.urges.push({at:new Date().toISOString(),result});state.urges=state.urges.slice(-1000);persist();clearInterval(urgeTick);$('urgeActive').classList.add('hidden');$('urgeIdle').classList.remove('hidden');$('urgeFeedback').textContent=result==='passed'?'سجّلت أن الاندفاع هدأ. هذه ملاحظة للتعلّم لا اختبار نجاح.':result==='resisted'?'سُجّل اختيارك بالانتظار.':'انتهت الوقفة. لا بأس إن اخترت استخدام الهاتف الآن.';toast('شكرًا لملاحظتك. لا يوجد حكم أو لوم.')}
+$('pauseBtn').addEventListener('click',startUrge);$('urgePassedBtn').addEventListener('click',()=>recordUrge('passed'));$('urgeEndBtn').addEventListener('click',()=>recordUrge('ended'));$('urgeLogBtn').addEventListener('click',()=>recordUrge('resisted'));
+function exportData(){const payload={app:'Haris Personal Guard',version:2,exportedAt:new Date().toISOString(),state,journals:localNotes()};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`haris-backup-${new Date().toISOString().slice(0,10)}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('تم تنزيل النسخة الاحتياطية.')}
+$('exportBtn').addEventListener('click',exportData);$('exportBtn2').addEventListener('click',exportData);
+$('importFile').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{if(file.size>5*1024*1024)throw new Error('الملف أكبر من 5 ميغابايت.');const data=JSON.parse(await file.text());const candidate=normalize(data.state||data);if(!data.state&&!Array.isArray(data.sessions)&&!data.settings)throw new Error('صيغة النسخة غير معروفة.');if(data.journals!==undefined&&!Array.isArray(data.journals))throw new Error('دفتر الملاحظات غير صالح.');if(!confirm('سيستبدل الاستيراد سجل حارس الحالي. تابع فقط إذا كانت هذه النسخة التي تريد استعادتها.'))return;state=candidate;persist();if(Array.isArray(data.journals)){const notes=data.journals.slice(0,MAX_NOTES).filter(n=>n&&typeof n.text==='string').map(n=>({text:n.text.slice(0,1200),date:typeof n.date==='string'?n.date:'مستوردة'}));localStorage.setItem(JOURNAL_KEY,JSON.stringify(notes))}render();toast('تم استيراد النسخة.')}catch(err){toast(err.message||'تعذر قراءة ملف النسخة الاحتياطية.')}finally{e.target.value=''}});
+$('clearBtn').addEventListener('click',()=>{if(!confirm('سيُحذف سجل الجلسات والاندفاعات والملاحظات المحلية. لا يمكن التراجع. هل تريد المتابعة؟'))return;try{localStorage.removeItem(APP_KEY);localStorage.removeItem(JOURNAL_KEY);state=initial();persist();render();toast('تم مسح بيانات حارس.')}catch(_){toast('تعذّر مسح البيانات بالكامل.')}});
+// ترحيل آمن لملاحظات النسخة القديمة: يظل مفتاح mon_journals نفسه، وتُعرض النصوص عبر textContent.
+function setOfflineStatus(message){const el=$('offlineStatus');if(el)el.textContent=message}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setOfflineStatus('أُعدّ وضع العمل دون إنترنت. أكمل تحميل التطبيق مرة عبر الشبكة قبل استخدامه بلا اتصال.')).catch(()=>setOfflineStatus('لتفعيل العمل دون إنترنت، افتح التطبيق من HTTPS مثل GitHub Pages ثم أعد تحميله.'))}else{setOfflineStatus('هذا المتصفح لا يدعم التخزين دون إنترنت عبر Service Worker.')}
+render();setInterval(render,1000);
+})();
+</script>
 </body>
 </html>

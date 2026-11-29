@@ -1,80 +1,77 @@
-var CACHE_NAME = 'monzer-pwa-v3';
-var ASSETS_TO_CACHE = [
-  './',
-  './index.html',
-  './sync.js',
-  './auth.js',
-  './notifications.js',
-  './chat.js',
-  './chat-config.js',
-  './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png'
+/* Haris / Mon_77 Guard offline application shell. */
+'use strict';
+
+const CACHE_PREFIX = 'mon-77-guard-';
+const CACHE_NAME = `${CACHE_PREFIX}pwa-v2`;
+const SHELL_FILES = [
+  'index.html',
+  'manifest.json',
+  'icon-192.png',
+  'icon-512.png'
 ];
 
-// 1. مرحلة التثبيت وتخزين كافة الملفات محلياً فوراً
-self.addEventListener('install', function(event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(ASSETS_TO_CACHE);
-    }).then(function() {
-      return self.skipWaiting();
-    })
-  );
+const appUrl = (path) => new URL(path, self.registration.scope).href;
+const shellUrls = SHELL_FILES.map(appUrl);
+const offlineResponse = () => new Response(
+  '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حارس غير متصل</title><body style="font-family:system-ui;background:#101719;color:#edf4ef;padding:2rem"><h1>حارس</h1><p>تعذر العثور على نسخة التطبيق المخزنة. اتصل بالإنترنت وافتح التطبيق مرة لإعداد الاستخدام دون اتصال.</p></body></html>',
+  { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+);
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    // addAll is atomic: activation happens only after the complete local app shell is cached.
+    await cache.addAll(shellUrls);
+    await self.skipWaiting();
+  })());
 });
 
-// 2. تفعيل التخزين وحذف النسخ القديمة فوراً والسيطرة على الصفحات
-self.addEventListener('activate', function(event) {
-  event.waitUntil(
-    caches.keys().then(function(keys) {
-      return Promise.all(
-        keys.map(function(key) {
-          if (key !== CACHE_NAME) {
-            return caches.delete(key);
-          }
-        })
-      );
-    }).then(function() {
-      return self.clients.claim();
-    })
-  );
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys
+      .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+      .map((key) => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-// 3. استراتيجية Cache-First (الجلب من الذاكرة المحلية أولاً وقبل كل شيء)
-self.addEventListener('fetch', function(event) {
-  // تجاهل طلبات قاعدة البيانات أو الـ Firebase أو الطلبات غير GET
-  if (
-    event.request.url.includes('firebaseio.com') ||
-    event.request.url.includes('googleapis.com') ||
-    event.request.url.includes('gstatic.com') ||
-    event.request.method !== 'GET'
-  ) {
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  if (request.mode === 'navigate') {
+    event.respondWith((async () => {
+      const cache = await caches.open(CACHE_NAME);
+      try {
+        const response = await fetch(request);
+        if (response && response.ok) {
+          await cache.put(appUrl('index.html'), response.clone());
+        }
+        return response;
+      } catch (_) {
+        return (await cache.match(appUrl('index.html'))) || offlineResponse();
+      }
+    })());
     return;
   }
 
-  event.respondWith(
-    caches.match(event.request).then(function(cachedResponse) {
-      if (cachedResponse) {
-        // إذا وجد الملف مخزناً محلياً، قم بإرجاعه فوراً وبدون أي انتظار للإنترنت
-        return cachedResponse;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+
+    try {
+      const response = await fetch(request);
+      if (response && response.ok && response.type === 'basic') {
+        await cache.put(request, response.clone());
       }
-      // إذا لم يكن موجوداً محلياً، حاول جلبه من الشبكة كخيار ثانٍ وتخزينه
-      return fetch(event.request).then(function(networkResponse) {
-        if (networkResponse && networkResponse.status === 200 && networkResponse.type === 'basic') {
-          var responseToCache = networkResponse.clone();
-          caches.open(CACHE_NAME).then(function(cache) {
-            cache.put(event.request, responseToCache);
-          });
-        }
-        return networkResponse;
-      }).catch(function() {
-        // إذا فشلت الشبكة (لا يوجد إنترنت)، أرجع index.html الرئيسي للتنقل
-        if (event.request.mode === 'navigate') {
-          return caches.match('./index.html');
-        }
-      });
-    })
-  );
+      return response;
+    } catch (_) {
+      return offlineResponse();
+    }
+  })());
 });
